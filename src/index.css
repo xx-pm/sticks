@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --note-bg: #ffffff;
+  --fg: #1d1d1f;
+  --muted: rgba(0, 0, 0, 0.42);
+  --line: rgba(0, 0, 0, 0.08);
+  --hover: rgba(0, 0, 0, 0.06);
+  --code-bg: rgba(0, 0, 0, 0.06);
+  --pop-bg: #ffffff;
+  --accent: #5e6ad2;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --note-bg: #242427;
+  --fg: #ececee;
+  --muted: rgba(255, 255, 255, 0.42);
+  --line: rgba(255, 255, 255, 0.1);
+  --hover: rgba(255, 255, 255, 0.08);
+  --code-bg: rgba(255, 255, 255, 0.09);
+  --pop-bg: #34343a;
+  --accent: #7c86e8;
+}
+
+/* The window is transparent so the note's rounded corners show through. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.tiptap {
+  min-height: 100%;
+  padding-bottom: 2rem;
+  outline: none;
+  line-height: 1.55;
+}
+
+.tiptap > * + * {
+  margin-top: 0.35rem;
+}
+
+.tiptap p {
+  margin: 0;
+}
+
+.tiptap .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.tiptap h1,
+.tiptap h2,
+.tiptap h3 {
+  margin: 0.9rem 0 0.2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.tiptap > h1:first-child,
+.tiptap > h2:first-child,
+.tiptap > h3:first-child {
+  margin-top: 0;
+}
+.tiptap h1 {
+  font-size: 1.45rem;
+}
+.tiptap h2 {
+  font-size: 1.2rem;
+}
+.tiptap h3 {
+  font-size: 1.02rem;
+}
+
+.tiptap a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.tiptap code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--code-bg);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.88em;
+}
+
+.tiptap pre {
+  margin: 0.4rem 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+.tiptap pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.85em;
+}
+
+.tiptap blockquote {
+  margin: 0.4rem 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+.tiptap hr {
+  margin: 0.8rem 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+.tiptap ul,
+.tiptap ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+.tiptap ul {
+  list-style: disc;
+}
+.tiptap ol {
+  list-style: decimal;
+}
+.tiptap li::marker {
+  color: var(--muted);
+}
+
+.tiptap ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+.tiptap ul[data-type="taskList"] ul[data-type="taskList"] {
+  padding-left: 1.4rem;
+}
+.tiptap li[data-type="taskItem"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.tiptap li[data-type="taskItem"] > label {
+  display: flex;
+  margin-top: 0.28rem;
+  user-select: none;
+}
+.tiptap li[data-type="taskItem"] > div {
+  flex: 1;
+  min-width: 0;
+}
+.tiptap li[data-type="taskItem"] input[type="checkbox"] {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1.5px solid var(--muted);
+  border-radius: 4.5px;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.tiptap li[data-type="taskItem"] input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E")
+    center / 11px no-repeat;
+}
+.tiptap li[data-type="taskItem"][data-checked="true"] > div {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.tiptap img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.tiptap img.ProseMirror-selectednode,
+.tiptap [data-resize-container].ProseMirror-selectednode img {
+  outline: 2px solid var(--accent);
+}
+.tiptap [data-resize-handle] {
+  width: 12px;
+  height: 12px;
+  margin: 0 -4px -4px 0;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--pop-bg);
+  cursor: nwse-resize;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.tiptap [data-resize-wrapper]:hover [data-resize-handle],
+.tiptap [data-resize-container].ProseMirror-selectednode [data-resize-handle] {
+  opacity: 1;
+}
