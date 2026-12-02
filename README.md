@@ -1,9 +1,31 @@
 # Sticks
 
-Sticks is a macOS app for sticky notes on your desktop. Each note opens in its own movable, resizable window and saves automatically, including its position and size. You can format text, make checklists, and paste or drop images into a note. Notes and images are stored locally, and the app works offline.
+Sticks is a simple macOS sticky notes app with Notion-style slash commands. Open a note on your desktop, type `/`, and pick what to insert.
 
-- **⌘N** creates a note while Sticks is active.
-- **⌥⌘Q** brings your notes to the front. If all notes are closed, it reopens the most recent one.
+![A Sticks note on macOS with the slash command menu open](docs/sticks-slash-menu.png)
+
+## Features
+
+- Keep multiple notes open in movable, resizable desktop windows.
+- Format selected text with a floating toolbar, add links, and paste, drop, or resize images.
+- Work offline with automatic local saves. Sticks remembers your window layout and lets you reopen closed notes from the note menu.
+- Switch between light and dark mode and choose whether Sticks opens at login.
+- Press **⌘N** in Sticks to create a note or **⌥⌘Q** from any app to bring your notes to the front.
+
+## Slash commands
+
+Type `/` in a note to open the menu. Keep typing to filter it, then use **↑** and **↓** to select a command and **Enter** to run it. You can also click a command.
+
+| Type | Action |
+| --- | --- |
+| `/text` | Plain paragraph |
+| `/h1`, `/h2`, `/h3` | Heading levels 1–3 |
+| `/ul`, `/ol` | Bulleted or numbered list |
+| `/todo` | Checklist with clickable checkboxes |
+| `/quote` | Block quote |
+| `/code` | Code block |
+| `/divider` | Horizontal divider |
+| `/new` | Open another sticky note |
 
 ## Run from source
 
